@@ -9,7 +9,7 @@ export const CVES = [
 ];
 
 // The tabs on the write-ups page
-export const CATEGORIES = ['CTF', 'CVE', 'Talks'] as const;
+export const CATEGORIES = ['CTF', 'CVE', 'Fun'] as const;
 
 // The two glow colours behind each topic
 export const GLOW: Record<string, [string, string]> = {

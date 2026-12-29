@@ -8,6 +8,9 @@ export async function getPosts() {
 
 export const link = (post: { id: string }) => `/write-ups/${post.id}/`;
 
+/** The picture for a post: its own logo from public/logos/, or the bread. */
+export const art = (post: { data: { logo?: string } }) => (post.data.logo ? `/logos/${post.data.logo}` : '/bread.png');
+
 export const day = (date: Date, month: 'short' | 'long' = 'short') =>
   date.toLocaleDateString('en-GB', { day: 'numeric', month, year: 'numeric', timeZone: 'UTC' });
 

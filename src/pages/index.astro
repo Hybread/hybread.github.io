@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 import Cves from '../components/Cves.astro';
 import Row from '../components/Row.astro';
 import { GLOW } from '../site';
-import { getPosts, link } from '../posts';
+import { art, getPosts, link } from '../posts';
 
 const posts = await getPosts();
 const first = posts[0];
-const tracks = posts.map((p) => ({ title: p.data.title, event: p.data.event, topic: p.data.topic, url: link(p), glow: GLOW[p.data.topic] }));
+const tracks = posts.map((p) => ({ title: p.data.title, event: p.data.event, topic: p.data.topic, url: link(p), art: art(p), glow: GLOW[p.data.topic] }));
 const [g1, g2] = GLOW[first.data.topic];
 ---
 <Base>
@@ -15,7 +15,7 @@ const [g1, g2] = GLOW[first.data.topic];
     <article class="tile player" id="player" aria-label="Write-up player" style={`--g1:${g1};--g2:${g2}`} data-tracks={JSON.stringify(tracks)}>
       <div class="src"><i></i><b id="topic">{first.data.topic}</b><span id="count">1 of {posts.length}</span></div>
       <div class="song">
-        <div class="art"><img src="/bread.png" alt="" width="400" height="331" draggable="false"></div>
+        <div class="art"><img id="art" src={art(first)} alt="" draggable="false"></div>
         <div><h1><a id="title" href={link(first)}>{first.data.title}</a></h1><p id="event">{first.data.event}</p></div>
       </div>
       <div class="seek"><i id="fill"></i></div>
@@ -40,13 +40,16 @@ const [g1, g2] = GLOW[first.data.topic];
 </Base>
 
 <script>
-  type Track = { title: string; event: string; topic: string; url: string; glow: [string, string] };
+  type Track = { title: string; event: string; topic: string; url: string; art: string; glow: [string, string] };
   const SECONDS = 5;
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
   const player = $('player'), queue = $('queue'), fill = $('fill');
   const tracks: Track[] = JSON.parse(player.dataset.tracks!);
   const rows = [...queue.children] as HTMLElement[];
   let at = 0, playing = false, elapsed = 0, last = 0;
+
+  // Fetch the pictures early so they don't pop in when the track changes
+  new Set(tracks.map((t) => t.art)).forEach((src) => { new Image().src = src; });
 
   function show(n: number) {
     at = (n + tracks.length) % tracks.length;
@@ -56,6 +59,7 @@ const [g1, g2] = GLOW[first.data.topic];
     $('count').textContent = `${at + 1} of ${tracks.length}`;
     $('title').textContent = t.title;
     $('event').textContent = t.event;
+    $<HTMLImageElement>('art').src = t.art;
     $<HTMLAnchorElement>('title').href = $<HTMLAnchorElement>('read').href = t.url;
     $('read').setAttribute('aria-label', `Read ${t.title}`);
     player.style.setProperty('--g1', t.glow[0]);

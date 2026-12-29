@@ -7,9 +7,9 @@ import { getPosts } from '../../posts';
 // Newest first
 const posts = (await getPosts()).sort((a, b) => +b.data.date - +a.data.date);
 const groups = CATEGORIES.map((name) => ({ name, posts: posts.filter((p) => p.data.category === name) }));
-const empty = { CTF: 'No CTF write-ups yet.', CVE: 'No CVE write-ups yet.', Talks: 'No talks yet.' };
+const empty = { CTF: 'No CTF write-ups yet.', CVE: 'No CVE write-ups yet.', Fun: 'Nothing here yet.' };
 ---
-<Base title="Featured write-ups" description="CTF write-ups, CVE write-ups and talks by Koh Tom Han.">
+<Base title="Featured write-ups" description="CTF, CVE and other write-ups by Koh Tom Han.">
   <div class="page fit">
     <h1>Featured write-ups</h1>
     <div class="tabs" role="tablist" aria-label="Category">

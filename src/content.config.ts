@@ -18,6 +18,7 @@ const writeups = defineCollection({
     date: z.coerce.date(),
     description: z.string(),
     order: z.number(),
+    logo: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
