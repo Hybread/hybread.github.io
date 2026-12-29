@@ -1,9 +1,11 @@
 ---
 title: FuN51llyM4ch1n3
 event: Fetch The Flag 2026
-category: Reverse
+category: CTF
+topic: Reverse
+date: 2026-06-19
 description: "Solving a crackme built on a finite state machine with 96,767 states."
-order: 1
+order: 3
 ---
 
 ![](./01.png)

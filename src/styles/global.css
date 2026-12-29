@@ -59,10 +59,16 @@ h1,h2,h3{line-height:1.15;text-wrap:balance}
 .row{display:flex;align-items:center;gap:18px;background:var(--tile);border-radius:20px;padding:18px 24px;text-align:left;width:100%;min-width:0}
 .row div{min-width:0}
 .row b{display:block;font-size:19px;line-height:1.25;overflow-wrap:anywhere}
-.row em{margin-left:auto;font-style:normal;color:var(--dim);white-space:nowrap}
+.row em time{display:block;font-size:16px}
+.row em{margin-left:auto;text-align:right;font-style:normal;color:var(--dim);white-space:nowrap}
 .row div span{color:var(--dim);font-size:16px}
 
 .page>h1{font-size:44px;margin:12px 0 22px}
+.tabs{display:flex;gap:10px;margin-bottom:18px}
+.tabs button{background:var(--tile);border-radius:24px;padding:9px 24px;font-weight:600}
+.tabs button:hover{background:var(--press)}
+.tabs button[aria-selected=true]{background:var(--toast);color:var(--ink)}
+.empty{color:var(--dim);font-size:20px;padding:8px 0}
 /* The write-up list scrolls in its own space, between the header and the dock */
 .fit{--bar:92px;display:flex;flex-direction:column;height:calc(100dvh - var(--bar) - 148px);min-height:320px}
 .list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:12px;padding-right:14px;scrollbar-width:thin;scrollbar-color:var(--toast) var(--tile)}
@@ -91,14 +97,16 @@ h1,h2,h3{line-height:1.15;text-wrap:balance}
   body{padding-inline:16px}
   .home,.more>div{grid-template-columns:minmax(0,1fr)}
   .player{min-height:400px}
-  .now span{display:none}
+  .now #date{display:none}
 }
 @media (max-width:520px){
   html{font-size:17px}
   .bar{height:80px}
   .fit{--bar:80px}
   .now b{display:none}
-  .now time{font-size:27px}
+  .now{gap:8px}
+  .now time{font-size:27px;margin-left:0}
+  .now .zone{font-size:15px}
   .tile{padding:22px}
   .song{gap:18px}
   .art{width:116px}
@@ -147,13 +155,15 @@ h1,h2,h3{line-height:1.15;text-wrap:balance}
 .post ul,.post ol{padding-left:26px}
 .post li{margin-bottom:8px}
 .post li::marker{color:var(--toast)}
-.post p a:not(.pill),.post li a{color:var(--toast);text-decoration:underline;text-underline-offset:3px}
+.post p a:not(.pill),.post li a,.post td a,.post blockquote a{color:var(--toast);text-decoration:underline;text-underline-offset:3px}
 .post code{font:.86em/1.5 "Cascadia Code",Consolas,ui-monospace,Menlo,monospace;background:var(--press);padding:2px 7px;border-radius:7px}
 .post pre{background:var(--tile)!important;border-radius:18px;padding:20px 24px;overflow:auto;max-height:560px;scrollbar-color:#4a413b transparent}
 .post pre code{background:none;padding:0;font-size:15.500px;line-height:1.6}
 .post blockquote{background:var(--tile);border-radius:14px;padding:14px 20px;color:var(--dim)}
 .post table{display:block;overflow-x:auto;border-collapse:collapse;font-size:17px;line-height:1.5}
 .post th{text-align:left;font-weight:600;padding:0 16px 10px 0}
+.post thead:not(:has(th:not(:empty))){display:none}
+.post td:first-child{white-space:nowrap}
 .post td{border-top:1px solid var(--press);padding:11px 16px 11px 0;vertical-align:top}
 .toc{position:sticky;top:32px;align-self:start;display:grid;gap:2px;font-size:16px;max-height:calc(100dvh - 190px);overflow:auto;scrollbar-width:thin}
 .toc b{font-weight:600;padding:0 14px 8px}

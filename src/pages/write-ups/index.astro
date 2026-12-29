@@ -1,16 +1,57 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Row from '../../components/Row.astro';
+import { CATEGORIES } from '../../site';
 import { getPosts } from '../../posts';
 
-const posts = await getPosts();
-// Keep write-ups from the same event together
-const events = [...new Set(posts.map((p) => p.data.event))];
-const sorted = events.flatMap((event) => posts.filter((p) => p.data.event === event));
+// Newest first
+const posts = (await getPosts()).sort((a, b) => +b.data.date - +a.data.date);
+const groups = CATEGORIES.map((name) => ({ name, posts: posts.filter((p) => p.data.category === name) }));
+const empty = { CTF: 'No CTF write-ups yet.', CVE: 'No CVE write-ups yet.', Talks: 'No talks yet.' };
 ---
-<Base title="Featured write-ups" description="CTF write-ups by Koh Tom Han.">
+<Base title="Featured write-ups" description="CTF write-ups, CVE write-ups and talks by Koh Tom Han.">
   <div class="page fit">
     <h1>Featured write-ups</h1>
-    <div class="list">{sorted.map((post) => <Row post={post} note={post.data.event} tag={post.data.category} />)}</div>
+    <div class="tabs" role="tablist" aria-label="Category">
+      {groups.map(({ name }, i) => (
+        <button role="tab" id={`tab-${name}`} aria-controls={name} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{name}</button>
+      ))}
+    </div>
+    {groups.map(({ name, posts }, i) => (
+      <div class="list" role="tabpanel" id={name} aria-labelledby={`tab-${name}`} hidden={i > 0}>
+        {posts.map((post) => <Row post={post} note={post.data.event} detail />)}
+        {posts.length === 0 && <p class="empty">{empty[name]}</p>}
+      </div>
+    ))}
   </div>
 </Base>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const panel = (tab: HTMLButtonElement) => document.getElementById(tab.getAttribute('aria-controls')!)!;
+
+  function pick(tab: HTMLButtonElement) {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      panel(t).hidden = !on;
+    }
+    // Keeps the tab when coming back from a post, and makes each one linkable
+    history.replaceState(null, '', `#${panel(tab).id}`);
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => pick(tab);
+    tab.onkeydown = (e) => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      const next = tabs[(i + step + tabs.length) % tabs.length];
+      next.focus();
+      pick(next);
+    };
+  });
+
+  const start = tabs.find((t) => `#${panel(t).id}` === location.hash);
+  if (start) pick(start);
+</script>

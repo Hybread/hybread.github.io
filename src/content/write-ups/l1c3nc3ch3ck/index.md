@@ -1,9 +1,11 @@
 ---
 title: L1c3nC3cH3cK
 event: Fetch The Flag 2026
-category: Reverse
+category: CTF
+topic: Reverse
+date: 2026-06-19
 description: "Getting past pyarmor to write a key generator for a license checker."
-order: 4
+order: 6
 ---
 
 ![](./01.png)

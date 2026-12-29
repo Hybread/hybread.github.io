@@ -8,6 +8,9 @@ export async function getPosts() {
 
 export const link = (post: { id: string }) => `/write-ups/${post.id}/`;
 
+export const day = (date: Date, month: 'short' | 'long' = 'short') =>
+  date.toLocaleDateString('en-GB', { day: 'numeric', month, year: 'numeric', timeZone: 'UTC' });
+
 export function minutes(markdown = '') {
   const words = markdown.replace(/```[\s\S]*?```/g, ' ').split(/\s+/).length;
   return Math.max(1, Math.round(words / 200));

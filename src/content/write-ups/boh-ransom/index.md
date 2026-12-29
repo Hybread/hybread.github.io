@@ -1,9 +1,11 @@
 ---
 title: BOH Ransom
 event: IBOH 2025
-category: Reverse
+category: CTF
+topic: Reverse
+date: 2025-09-22
 description: "Reversing Nim ransomware and emulating its virtual machine to recover the AES key."
-order: 3
+order: 5
 ---
 
 ## Introduction

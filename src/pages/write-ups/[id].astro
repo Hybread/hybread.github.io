@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Row from '../../components/Row.astro';
 import { GLOW } from '../../site';
-import { getPosts, minutes } from '../../posts';
+import { day, getPosts, minutes } from '../../posts';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -14,19 +14,20 @@ export async function getStaticPaths() {
 }
 
 const { post, prev, next } = Astro.props;
-const { title, event, category, description } = post.data;
+const { title, event, category, topic, date, description } = post.data;
 const { Content, headings } = await render(post);
 const contents = headings.filter((h) => h.depth === 2 || h.depth === 3);
-const [g1, g2] = GLOW[category];
+const [g1, g2] = GLOW[topic];
 ---
-<Base title={title} description={description} back>
+<Base title={title} description={description} back={category}>
   <div class="progress"><i id="progress"></i></div>
   <div class="tile cover" style={`--g1:${g1};--g2:${g2}`}>
     <div class="art"><img src="/bread.png" alt="" width="400" height="331"></div>
     <div>
-      <div class="src"><i></i><b>{category}</b></div>
+      <div class="src"><i></i><b>{topic}</b></div>
       <h1>{title}</h1>
       <p>{event}</p>
+      <p class="mins">Published <time datetime={date.toISOString().slice(0, 10)}>{day(date, 'long')}</time></p>
       <p class="mins">{minutes(post.body)} minute read</p>
     </div>
   </div>

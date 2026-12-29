@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { NAME, ROLE } from '../site';
 
-interface Props { title?: string; description?: string; back?: boolean }
+interface Props { title?: string; description?: string; back?: string }
 const { title, description = 'Koh Tom Han, security researcher. CVEs and CTF write-ups.', back } = Astro.props;
 const heading = title ? `${title} | Hybread` : 'Hybread';
 const path = Astro.url.pathname;
@@ -44,8 +44,8 @@ const isHere = (href: string) => (href === '/' ? path === '/' : path.startsWith(
   <header class="bar">
     <a class="me" href="/"><b>{NAME}</b><span>{ROLE}</span></a>
     {back
-      ? <a class="pill back" href="/write-ups/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Write-ups</a>
-      : <div class="now"><b id="day"></b><span id="date"></span><time id="clock"></time></div>}
+      ? <a class="pill back" href={`/write-ups/#${back}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Write-ups</a>
+      : <div class="now"><b id="day"></b><span id="date"></span><time id="clock"></time><span class="zone">GMT+08</span></div>}
   </header>
   <main><slot /></main>
   <nav class="dock" aria-label="Main">
@@ -57,11 +57,12 @@ const isHere = (href: string) => (href === '/' ? path === '/' : path.startsWith(
     const clock = document.getElementById('clock');
     if (clock) {
       const set = (id: string, value: string) => { document.getElementById(id)!.textContent = value; };
+      const timeZone = 'Asia/Kuala_Lumpur';
       const tick = () => {
         const now = new Date();
-        set('clock', now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
-        set('day', now.toLocaleDateString('en-GB', { weekday: 'long' }));
-        set('date', now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
+        set('clock', now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone }));
+        set('day', now.toLocaleDateString('en-GB', { weekday: 'long', timeZone }));
+        set('date', now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone }));
       };
       tick();
       setInterval(tick, 1000);

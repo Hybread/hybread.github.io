@@ -1,9 +1,11 @@
 ---
 title: CYNX 1103
 event: Operation 0xCYNX
-category: Crypto
+category: CTF
+topic: Crypto
+date: 2025-12-16
 description: "Decoding Cicada 3301 style runes through Vigenere and shift ciphers."
-order: 2
+order: 4
 ---
 
 ## Introduction

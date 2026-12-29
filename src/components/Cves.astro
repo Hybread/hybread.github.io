@@ -1,8 +1,12 @@
 ---
 import { CVES } from '../site';
+import { getPosts, link } from '../posts';
+
+const posts = await getPosts();
+const cards = CVES.map((cve) => ({ ...cve, post: posts.find((p) => p.id === cve.id.toLowerCase()) }));
 ---
-{CVES.map(({ id, product, what }) => (
-  <a class="cve" href={`https://www.cve.org/CVERecord?id=${id}`} target="_blank" rel="noopener">
+{cards.map(({ id, product, what, post }) => (
+  <a class="cve" href={post ? link(post) : `https://www.cve.org/CVERecord?id=${id}`} target={post ? undefined : '_blank'} rel={post ? undefined : 'noopener'}>
     <b>{id}</b><strong>{product}</strong><span>{what}</span>
   </a>
 ))}

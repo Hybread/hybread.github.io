@@ -1,9 +1,11 @@
 ---
 title: Celestial Gatekeeper
 event: IBOH 2025
-category: Reverse
+category: CTF
+topic: Reverse
+date: 2025-10-22
 description: "Reversing a 32-bit crackme that hides 64-bit code with Heaven's Gate."
-order: 6
+order: 8
 ---
 
 ## Introduction

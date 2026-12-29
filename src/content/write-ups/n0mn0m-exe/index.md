@@ -1,9 +1,11 @@
 ---
 title: N0mn0M.exe
 event: Operation 0xCYNX
-category: Reverse
+category: CTF
+topic: Reverse
+date: 2026-01-19
 description: "Unpacking a multi-layer packed file encryptor. Solve written by @jeepee."
-order: 5
+order: 7
 ---
 
 > I made this challenge, but the solve below was written by [@jeepee](https://www.linkedin.com/in/jeremy-phang-kah-chun/), who solved it manually after the competition.

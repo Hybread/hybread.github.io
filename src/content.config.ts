@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { GLOW } from './site';
+import { CATEGORIES, GLOW } from './site';
 
 const writeups = defineCollection({
   // src/content/write-ups/boh-ransom/index.md becomes /write-ups/boh-ransom/
@@ -13,7 +13,9 @@ const writeups = defineCollection({
   schema: z.object({
     title: z.string(),
     event: z.string(),
-    category: z.enum(Object.keys(GLOW) as [string, ...string[]]),
+    category: z.enum(CATEGORIES),
+    topic: z.enum(Object.keys(GLOW) as [string, ...string[]]),
+    date: z.coerce.date(),
     description: z.string(),
     order: z.number(),
     draft: z.boolean().default(false),
