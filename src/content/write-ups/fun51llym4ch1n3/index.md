@@ -5,7 +5,7 @@ category: CTF
 topic: Reverse
 date: 2026-06-19
 description: "Solving a crackme built on a finite state machine with 96,767 states."
-order: 3
+order: 4
 ---
 
 ![](./01.png)

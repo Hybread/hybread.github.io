@@ -6,6 +6,6 @@ interface Props { post: CollectionEntry<'writeups'>; note: string; detail?: bool
 const { post, note, detail, side, hidden } = Astro.props;
 ---
 <a class:list={['row', side]} href={link(post)} hidden={hidden}>
-  <div>{side && <span>{note}</span>}<b>{post.data.title}</b>{!side && <span>{note}</span>}</div>
+  <div>{side && <span>{note}</span>}<b>{post.data.title}{post.data.community && <span class="tag">Community</span>}</b>{!side && <span>{note}</span>}</div>
   {detail && <em>{post.data.topic}<time datetime={post.data.date.toISOString().slice(0, 10)}>{day(post.data.date)}</time></em>}
 </a>

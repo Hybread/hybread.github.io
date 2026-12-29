@@ -18,6 +18,7 @@ export const GLOW: Record<string, [string, string]> = {
   Pwn: ['#84404f', '#40222a'],
   Web: ['#3f6a4c', '#213527'],
   Forensics: ['#5b4a80', '#2c2540'],
+  Hardware: ['#2c6660', '#193431'],
   Kernel: ['#7d3b33', '#3d1f1b'],
   Research: ['#8a5a1f', '#402a12'],
 };

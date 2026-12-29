@@ -5,7 +5,7 @@ category: CTF
 topic: Reverse
 date: 2026-06-19
 description: "Getting past pyarmor to write a key generator for a license checker."
-order: 6
+order: 7
 ---
 
 ![](./01.png)

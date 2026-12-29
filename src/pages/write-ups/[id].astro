@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 }
 
 const { post, prev, next } = Astro.props;
-const { title, event, category, topic, date, description } = post.data;
+const { title, event, category, topic, date, description, community } = post.data;
 const { Content, headings } = await render(post);
 const contents = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const [g1, g2] = GLOW[topic];
@@ -27,6 +27,7 @@ const [g1, g2] = GLOW[topic];
       <div class="src"><i></i><b>{topic}</b></div>
       <h1>{title}</h1>
       <p>{event}</p>
+      {community && <span class="tag">Community write-up</span>}
       <p class="mins">Published <time datetime={date.toISOString().slice(0, 10)}>{day(date, 'long')}</time></p>
       <p class="mins">{minutes(post.body)} minute read</p>
     </div>

@@ -36,6 +36,7 @@ draft: true
 - `logo` is optional. Put a picture in `public/logos/` and give its file name to show it instead of the bread.
 - `date` is the published date. The write-ups page shows the newest first.
 - `order` sets its place in the player. Lower numbers come first.
+- `community: true` adds a tag for write-ups someone else wrote. Credit them at the top of the post too.
 - `draft: true` keeps it off the site, but this repo is public, so anyone can still read the file here. Keep anything secret or under embargo out of this repo.
 
 CVEs are listed in `src/site.ts`.

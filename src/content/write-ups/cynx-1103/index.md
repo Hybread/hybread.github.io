@@ -5,7 +5,7 @@ category: CTF
 topic: Crypto
 date: 2025-12-16
 description: "Decoding Cicada 3301 style runes through Vigenere and shift ciphers."
-order: 4
+order: 5
 ---
 
 ## Introduction
