@@ -1,0 +1,71 @@
+---
+import '../styles/global.css';
+import { NAME, ROLE } from '../site';
+
+interface Props { title?: string; description?: string; back?: boolean }
+const { title, description = 'Koh Tom Han, security researcher. CVEs and CTF write-ups.', back } = Astro.props;
+const heading = title ? `${title} | Hybread` : 'Hybread';
+const path = Astro.url.pathname;
+const dock = [
+  ['/', 'Home', 'M4 11l8-7 8 7v9h-5v-6H9v6H4z'],
+  ['/write-ups/', 'Write-ups', 'M6 21V4M6 4h12l-3 4.5L18 13H6'],
+  ['/cves/', 'CVEs', 'M8 9a4 4 0 018 0v6a4 4 0 01-8 0zM8 12H3M21 12h-5M8.5 7.5L5 4M15.5 7.5L19 4M8.5 17L5 20M15.5 17L19 20'],
+  ['/about/', 'About', 'M8 8a4 4 0 108 0 4 4 0 10-8 0M4 21a8 8 0 0116 0'],
+];
+const isHere = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{heading}</title>
+  <meta name="description" content={description}>
+  <meta name="theme-color" content="#0f0e0e">
+  <meta property="og:title" content={heading}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={new URL(path, Astro.site)}>
+  <meta property="og:image" content={new URL('/bread.png', Astro.site)}>
+  <link rel="canonical" href={new URL(path, Astro.site)}>
+  <link rel="icon" href="/bread.png">
+  <script is:inline>
+    // Loading screen: first page of a visit only, skipped when the device asks for less motion
+    try {
+      if (!sessionStorage.getItem('booted') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sessionStorage.setItem('booted', '1');
+        document.documentElement.classList.add('boot');
+        setTimeout(() => document.documentElement.classList.remove('boot'), 3000);
+      }
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="boot-screen" aria-hidden="true"><img src="/bread.png" alt="" width="400" height="331"><div class="load"><div class="seek"><i></i></div><span></span></div></div>
+  <header class="bar">
+    <a class="me" href="/"><b>{NAME}</b><span>{ROLE}</span></a>
+    {back
+      ? <a class="pill back" href="/write-ups/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg>Write-ups</a>
+      : <div class="now"><b id="day"></b><span id="date"></span><time id="clock"></time></div>}
+  </header>
+  <main><slot /></main>
+  <nav class="dock" aria-label="Main">
+    {dock.map(([href, label, d]) => (
+      <a href={href} aria-current={isHere(href) ? 'page' : undefined}><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d}/></svg></i>{label}</a>
+    ))}
+  </nav>
+  <script>
+    const clock = document.getElementById('clock');
+    if (clock) {
+      const set = (id: string, value: string) => { document.getElementById(id)!.textContent = value; };
+      const tick = () => {
+        const now = new Date();
+        set('clock', now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }));
+        set('day', now.toLocaleDateString('en-GB', { weekday: 'long' }));
+        set('date', now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }));
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+  </script>
+</body>
+</html>

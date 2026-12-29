@@ -1,0 +1,11 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { link } from '../posts';
+
+interface Props { post: CollectionEntry<'writeups'>; note: string; tag?: string; side?: 'prev' | 'next'; hidden?: boolean }
+const { post, note, tag, side, hidden } = Astro.props;
+---
+<a class:list={['row', side]} href={link(post)} hidden={hidden}>
+  <div>{side && <span>{note}</span>}<b>{post.data.title}</b>{!side && <span>{note}</span>}</div>
+  {tag && <em>{tag}</em>}
+</a>

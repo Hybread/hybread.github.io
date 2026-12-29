@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+
+const links = [
+  ['LinkedIn', 'https://www.linkedin.com/in/koh-tom-han'],
+  ['GitHub', 'https://github.com/Hybread'],
+  ['CYNX', 'https://cynx.fun'],
+];
+---
+<Base title="About">
+  <div class="page">
+    <h1>About</h1>
+    <div class="about">
+      <img src="/bread.png" alt="A loaf of bread with a grumpy cat face" width="400" height="331">
+      <div>
+        <p>I'm Hybread. Just a dude with a hobby of vulnerability research. Used to make CTF challenges too.</p>
+        <p>Cybersecurity graduate at Asia Pacific University and founded CYNX.</p>
+        <div class="links">{links.map(([label, href]) => <a class="pill" href={href} target="_blank" rel="noopener">{label}</a>)}</div>
+      </div>
+    </div>
+  </div>
+</Base>

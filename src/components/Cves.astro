@@ -1,0 +1,8 @@
+---
+import { CVES } from '../site';
+---
+{CVES.map(({ id, product, what }) => (
+  <a class="cve" href={`https://www.cve.org/CVERecord?id=${id}`} target="_blank" rel="noopener">
+    <b>{id}</b><strong>{product}</strong><span>{what}</span>
+  </a>
+))}

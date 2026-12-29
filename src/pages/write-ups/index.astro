@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Row from '../../components/Row.astro';
+import { getPosts } from '../../posts';
+
+const posts = await getPosts();
+// Keep write-ups from the same event together
+const events = [...new Set(posts.map((p) => p.data.event))];
+const sorted = events.flatMap((event) => posts.filter((p) => p.data.event === event));
+---
+<Base title="Featured write-ups" description="CTF write-ups by Koh Tom Han.">
+  <div class="page fit">
+    <h1>Featured write-ups</h1>
+    <div class="list">{sorted.map((post) => <Row post={post} note={post.data.event} tag={post.data.category} />)}</div>
+  </div>
+</Base>

@@ -1,0 +1,65 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Row from '../../components/Row.astro';
+import { GLOW } from '../../site';
+import { getPosts, minutes } from '../../posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { id: post.id },
+    props: { post, prev: posts[(i - 1 + posts.length) % posts.length], next: posts[(i + 1) % posts.length] },
+  }));
+}
+
+const { post, prev, next } = Astro.props;
+const { title, event, category, description } = post.data;
+const { Content, headings } = await render(post);
+const contents = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const [g1, g2] = GLOW[category];
+---
+<Base title={title} description={description} back>
+  <div class="progress"><i id="progress"></i></div>
+  <div class="tile cover" style={`--g1:${g1};--g2:${g2}`}>
+    <div class="art"><img src="/bread.png" alt="" width="400" height="331"></div>
+    <div>
+      <div class="src"><i></i><b>{category}</b></div>
+      <h1>{title}</h1>
+      <p>{event}</p>
+      <p class="mins">{minutes(post.body)} minute read</p>
+    </div>
+  </div>
+  <div class="cols">
+    <article class="post"><Content /></article>
+    {contents.length > 1 && (
+      <nav class="toc" aria-label="Contents">
+        <b>Contents</b>
+        {contents.map((h) => <a href={`#${h.slug}`} class={`l${h.depth}`}>{h.text}</a>)}
+      </nav>
+    )}
+  </div>
+  <div class="near"><Row post={prev} note="Previous" side="prev" /><Row post={next} note="Next" side="next" /></div>
+</Base>
+
+<script>
+  const post = document.querySelector<HTMLElement>('.post')!;
+  const fill = document.getElementById('progress')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
+
+  // Links to other sites open in a new tab
+  post.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
+
+  function track() {
+    const box = post.getBoundingClientRect();
+    const room = box.height - innerHeight * 0.6;
+    fill.style.transform = `scaleX(${room > 0 ? Math.min(1, Math.max(0, -box.top / room)) : 0})`;
+    let on = 0;
+    heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) on = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === on));
+  }
+  addEventListener('scroll', track, { passive: true });
+  addEventListener('resize', track);
+  track();
+</script>
